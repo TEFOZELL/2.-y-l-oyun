@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TEFO ❤️ ZEHRA | 2. Yıl Dönümü</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1a0b2e;
+      --bg-card: #2d144a;
+      --accent-pink: #ff2a85;
+      --accent-light: #ff85b3;
+      --accent-gold: #ffd700;
+      --accent-green: #00e676;
+      --accent-blue: #00b0ff;
+      --text-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Press Start 2P', monospace;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 15px;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(#3f1d6b 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .pixel-box {
+      background: var(--bg-card);
+      border: 4px solid var(--accent-pink);
+      box-shadow: 0 0 0 4px #120621, 8px 8px 0px #000000;
+      padding: 20px;
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+      text-shadow: 3px 3px 0px #000;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.7rem;
+      color: var(--accent-light);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 15px;
+    }
+
+    .pixel-btn {
+      background: var(--accent-pink);
+      color: white;
+      border: 4px solid #fff;
+      box-shadow: 4px 4px 0px #000;
+      padding: 14px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: transform 0.1s;
+      line-height: 1.4;
+    }
+
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000;
+    }
+
+    .pixel-btn.secondary {
+      background: #4a1e7a;
+    }
+
+    .pixel-btn.gold {
+      background: #d49b00;
+      color: #1a0b2e;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* MODAL (KURALLAR EKRANI) */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 4, 20, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 15px;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 4px solid var(--accent-gold);
+      box-shadow: 8px 8px 0px #000;
+      padding: 25px 20px 20px;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      text-align: left;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff1744;
+      color: white;
+      border: 3px solid #fff;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    .modal-title {
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      padding-right: 35px;
+      line-height: 1.5;
+    }
+
+    .modal-text {
+      font-size: 0.68rem;
+      line-height: 1.8;
+      color: #f3e5f5;
+    }
+
+    /* OYUN ALANLARI */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      margin-bottom: 12px;
+      background: #160729;
+      padding: 10px;
+      border: 2px solid var(--accent-light);
+    }
+
+    canvas {
+      background: #120621;
+      border: 4px solid #fff;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      image-rendering: pixelated;
+      touch-action: none;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .controls-hint {
+      font-size: 0.6rem;
+      color: var(--accent-light);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* QUIZ STİLLERİ */
+    .quiz-question {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      margin: 20px 0;
+      color: var(--accent-gold);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* HAFIZA OYUNU */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 15px auto;
+      max-width: 400px;
+    }
+
+    .mem-card {
+      aspect-ratio: 1;
+      background: var(--accent-pink);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: #160729;
+      border-color: var(--accent-gold);
+    }
+
+    /* LABİRENT KONTROLLERİ */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 55px);
+      grid-template-rows: repeat(2, 55px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .dpad button {
+      background: #4a1e7a;
+      color: white;
+      border: 3px solid #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    .final-note {
+      background: #160729;
+      border: 3px dashed var(--accent-gold);
+      padding: 18px;
+      margin-top: 20px;
+      font-size: 0.72rem;
+      line-height: 1.9;
+      color: var(--accent-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ANA MENÜ -->
+  <div id="main-menu" class="pixel-box">
+    <h1>TEFO ❤️ ZEHRA</h1>
+    <div class="subtitle">12.12.24 - SONSUZA DEK<br>2. YIL DÖNÜMÜ ARCADE</div>
+
+    <div class="menu-grid">
+      <button class="pixel-btn" onclick="openGameIntro('catch')">1. KALP YAKALAMA SEPETİ</button>
+      <button class="pixel-btn" onclick="openGameIntro('quiz')">2. BİZİM HİKAYEMİZ (TEST)</button>
+      <button class="pixel-btn" onclick="openGameIntro('arrows')">3. AŞK KALKANI (OKLARDAN KAÇ)</button>
+      <button class="pixel-btn" onclick="openGameIntro('memory')">4. ANI HAFIZA KARTLARI</button>
+      <button class="pixel-btn" onclick="openGameIntro('maze')">5. LABİRENTTE ZEHRA'YI BUL</button>
+      <button class="pixel-btn gold" onclick="showFinalMessage()">💌 YIL DÖNÜMÜ NOTUNU OKU</button>
+    </div>
+  </div>
+
+  <!-- KURAL VE HİKAYE PENCERESİ (MODAL) -->
+  <div id="intro-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button class="close-x" onclick="unlockStartButton()">X</button>
+      <div id="modal-title" class="modal-title"></div>
+      <div id="modal-body" class="modal-text"></div>
+      <p id="close-hint" style="font-size: 0.6rem; color: #ffd700; margin-top: 15px;">
+        * Devam etmek için sağ üstteki [X] butonuna bas!
+      </p>
+      <button id="start-game-btn" class="pixel-btn hidden" style="width: 100%; margin-top: 15px;" onclick="launchSelectedGame()">
+        ▶ OYUNA BAŞLA
+      </button>
+    </div>
+  </div>
+
+  <!-- OYUN 1: KALP YAKALAMA -->
+  <div id="game-catch" class="pixel-box hidden">
+    <div class="game-header">
+      <span>SKOR: <span id="catch-score">0</span></span>
+      <span>REKOR: <span id="catch-high">0</span></span>
+    </div>
+    <canvas id="catch-canvas" width="400" height="450"></canvas>
+    <div class="controls-hint">Sepeti hareket ettirmek için parmağınla sürükle veya Sol/Sağ ok tuşlarını kullan!</div>
+    <button class="pixel-btn secondary" style="margin-top: 15px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- OYUN 2: İLİŞKİ BİLGİ YARIŞMASI -->
+  <div id="game-quiz" class="pixel-box hidden">
+    <div class="game-header">
+      <span>SORU: <span id="quiz-progress">1/6</span></span>
+      <span>DOĞRU: <span id="quiz-score">0</span></span>
+    </div>
+    <div id="quiz-container">
+      <div id="quiz-question" class="quiz-question"></div>
+      <div id="quiz-options" class="quiz-options"></div>
+    </div>
+    <div id="quiz-result" class="hidden">
+      <h2 style="color: var(--accent-gold); font-size: 1rem;">TEST TAMAMLANDI!</h2>
+      <p id="quiz-final-text" style="font-size: 0.75rem; line-height: 1.7; margin: 15px 0;"></p>
+    </div>
+    <button class="pixel-btn secondary" style="margin-top: 20px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- OYUN 3: OKLARDAN KAÇMA & PEMBE KALP KALKANI -->
+  <div id="game-arrows" class="pixel-box hidden">
+    <div class="game-header">
+      <span>SÜRE: <span id="arrow-timer">15.0</span>s</span>
+      <span id="shield-status" style="color: var(--accent-green);">KALKAN: YOK</span>
+    </div>
+    <canvas id="arrow-canvas" width="450" height="360"></canvas>
+    <div class="controls-hint">Ekrana dokunarak/sürükleyerek veya Yön Tuşlarıyla karakteri kaçır!</div>
+    <button class="pixel-btn secondary" style="margin-top: 15px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- OYUN 4: HAFIZA KARTLARI -->
+  <div id="game-memory" class="pixel-box hidden">
+    <div class="game-header">
+      <span>HAMLE: <span id="mem-moves">0</span></span>
+      <span>EŞLEŞME: <span id="mem-pairs">0/6</span></span>
+    </div>
+    <div id="memory-grid" class="memory-grid"></div>
+    <button class="pixel-btn secondary" style="margin-top: 15px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- OYUN 5: LABİRENTTE ZEHRA'YI BUL -->
+  <div id="game-maze" class="pixel-box hidden">
+    <div class="game-header">
+      <span>TEFO 👦 ➔ ZEHRA 👧</span>
+      <span id="maze-status">YOLU BUL!</span>
+    </div>
+    <canvas id="maze-canvas" width="360" height="360"></canvas>
+    <div class="dpad">
+      <div></div>
+      <button onclick="moveMaze(0, -1)">▲</button>
+      <div></div>
+      <button onclick="moveMaze(-1, 0)">◀</button>
+      <button onclick="moveMaze(0, 1)">▼</button>
+      <button onclick="moveMaze(1, 0)">▶</button>
+    </div>
+    <button class="pixel-btn secondary" style="margin-top: 15px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- FİNAL NOTU EKRANI -->
+  <div id="final-screen" class="pixel-box hidden">
+    <h1>2. YILIMIZ KUTLU OLSUN!</h1>
+    <div class="subtitle">TEFO ❤️ ZEHRA | 12.12.24</div>
+    <div class="final-note">
+      "İki yıldır beraberiz ve seni hala ilk günkü kadar seviyorum. İyi ki varsın..."
+      <br><br>
+      12.12.24 saat 23:00'ten beri hayatımın en güzel hikayesisin. Nice mutlu yıllarımıza Zehra! ❤️
+    </div>
+    <button class="pixel-btn secondary" style="margin-top: 20px;" onclick="backToMenu()">ANA MENÜYE DÖN</button>
+  </div>
+
+  <script>
+    let currentGame = '';
+    let activeInterval = null;
+    let activeAnimFrame = null;
+
+    const gameIntros = {
+      catch: {
+        title: "1. KALP YAKALAMA SEPETİ",
+        text: "Yukarıdan yağmur gibi düşen kalpleri sepetinle yakala! Her kalp +10 puan kazandırır. Altın kalpler ise +30 puan değerindedir. Bakalım en yüksek rekorunu kaça çıkaracaksın!"
+      },
+      quiz: {
+        title: "2. BİZİM HİKAYEMİZ (BİLGİ YARIŞMASI)",
+        text: "12.12.24'ten bugüne kadar yaşadığımız en özel anları ne kadar iyi hatırlıyorsun? 5 ana soru ve 1 bonus sorudan oluşan testimizde bakalım fulleyebilecek misin!"
+      },
+      arrows: {
+        title: "3. AŞK KALKANI (15 SANİYE HAYATTA KAL)",
+        text: "Soldan sağa doğru hayatımızdaki zorlukları temsil eden oklar geliyor:<br><br>" +
+              "🔴 <span style='color:#ff5252'>KIRMIZI OK:</span> Kavgalarımız<br>" +
+              "🔵 <span style='color:#40c4ff'>MAVİ OK:</span> Sağlık sorunları<br>" +
+              "🟡 <span style='color:#ffd740'>SARI OK:</span> Aramıza giren 3. kişiler<br>" +
+              "🟢 <span style='color:#69f0ae'>YEŞİL OK:</span> KALKAN! Yeşili alırsan etrafında PEMBE BİR KALP oluşur ve seni diğer oklardan korur!<br><br>" +
+              "15 saniye boyunca dayan!"
+      },
+      memory: {
+        title: "4. ANI HAFIZA KARTLARI",
+        text: "Kartların arkasında gizlenen aşk sembollerimizi en az hamlede eşleştir. Hafızana güveniyorsan başla!"
+      },
+      maze: {
+        title: "5. LABİRENTTE ZEHRA'YI BUL",
+        text: "Engellerle dolu bu piksel labirentte TEFO'yu yönlendirerek yolun sonundaki ZEHRA'ya ulaştır!"
+      }
+    };
+
+    function openGameIntro(gameKey) {
+      currentGame = gameKey;
+      document.getElementById('modal-title').innerHTML = gameIntros[gameKey].title;
+      document.getElementById('modal-body').innerHTML = gameIntros[gameKey].text;
+      document.getElementById('start-game-btn').classList.add('hidden');
+      document.getElementById('close-hint').classList.remove('hidden');
+      document.getElementById('intro-modal').classList.remove('hidden');
+    }
+
+    function unlockStartButton() {
+      document.getElementById('close-hint').classList.add('hidden');
+      document.getElementById('start-game-btn').classList.remove('hidden');
+    }
+
+    function launchSelectedGame() {
+      document.getElementById('intro-modal').classList.add('hidden');
+      hideAllScreens();
+      if (currentGame === 'catch') {
+        document.getElementById('game-catch').classList.remove('hidden');
+        startCatchGame();
+      } else if (currentGame === 'quiz') {
+        document.getElementById('game-quiz').classList.remove('hidden');
+        startQuizGame();
+      } else if (currentGame === 'arrows') {
+        document.getElementById('game-arrows').classList.remove('hidden');
+        startArrowGame();
+      } else if (currentGame === 'memory') {
+        document.getElementById('game-memory').classList.remove('hidden');
+        startMemoryGame();
+      } else if (currentGame === 'maze') {
+        document.getElementById('game-maze').classList.remove('hidden');
+        startMazeGame();
+      }
+    }
+
+    function hideAllScreens() {
+      clearInterval(activeInterval);
+      cancelAnimationFrame(activeAnimFrame);
+      ['main-menu', 'game-catch', 'game-quiz', 'game-arrows', 'game-memory', 'game-maze', 'final-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function backToMenu() {
+      hideAllScreens();
+      document.getElementById('main-menu').classList.remove('hidden');
+    }
+
+    function showFinalMessage() {
+      hideAllScreens();
+      document.getElementById('final-screen').classList.remove('hidden');
+    }
+
+    /* =========================================
+       OYUN 1: SEPETE KALP YAKALAMA
+    ========================================= */
+    function startCatchGame() {
+      const canvas = document.getElementById('catch-canvas');
+      const ctx = canvas.getContext('2d');
+      let score = 0;
+      let highScore = localStorage.getItem('tefo_zehra_high') || 0;
+      document.getElementById('catch-score').innerText = score;
+      document.getElementById('catch-high').innerText = highScore;
+
+      let basket = { x: 165, y: 400, w: 70, h: 25 };
+      let hearts = [];
+      let frame = 0;
+
+      function moveBasket(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        let posX = (clientX - rect.left) * scaleX - basket.w / 2;
+        basket.x = Math.max(0, Math.min(canvas.width - basket.w, posX));
+      }
+
+      canvas.onmousemove = (e) => moveBasket(e.clientX);
+      canvas.ontouchmove = (e) => { e.preventDefault(); moveBasket(e.touches[0].clientX); };
+
+      window.onkeydown = (e) => {
+        if (e.key === 'ArrowLeft') basket.x = Math.max(0, basket.x - 25);
+        if (e.key === 'ArrowRight') basket.x = Math.min(canvas.width - basket.w, basket.x + 25);
+      };
+
+      function drawPixelHeart(x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x + size*0.2, y, size*0.25, size*0.25);
+        ctx.fillRect(x + size*0.55, y, size*0.25, size*0.25);
+        ctx.fillRect(x, y + size*0.2, size, size*0.35);
+        ctx.fillRect(x + size*0.15, y + size*0.55, size*0.7, size*0.2);
+        ctx.fillRect(x + size*0.35, y + size*0.75, size*0.3, size*0.2);
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame++;
+
+        if (frame % 35 === 0) {
+          let isGold = Math.random() < 0.2;
+          hearts.push({
+            x: Math.random() * (canvas.width - 30),
+            y: -30,
+            speed: 3 + Math.random() * 2.5,
+            isGold: isGold
+          });
+        }
+
+        // Sepet çizimi (Piksel)
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(basket.x, basket.y, basket.w, 6);
+        ctx.fillStyle = '#ff2a85';
+        ctx.fillRect(basket.x + 6, basket.y + 6, basket.w - 12, basket.h - 6);
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          let h = hearts[i];
+          h.y += h.speed;
+          drawPixelHeart(h.x, h.y, 24, h.isGold ? '#ffd700' : '#ff2a85');
+
+          if (h.y + 20 >= basket.y && h.y <= basket.y + basket.h && h.x + 20 >= basket.x && h.x <= basket.x + basket.w) {
+            score += h.isGold ? 30 : 10;
+            document.getElementById('catch-score').innerText = score;
+            if (score > highScore) {
+              highScore = score;
+              localStorage.setItem('tefo_zehra_high', highScore);
+              document.getElementById('catch-high').innerText = highScore;
+            }
+            hearts.splice(i, 1);
+          } else if (h.y > canvas.height) {
+            hearts.splice(i, 1);
+          }
+        }
+        activeAnimFrame = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* =========================================
+       OYUN 2: İLİŞKİ BİLGİ YARIŞMASI
+    ========================================= */
+    const quizData = [
+      {
+        q: "İlk buluşma yerimiz neresiydi?",
+        options: ["Sosyal Yaşam", "Sahil Parkı", "Sinema Salonu", "Kafe"],
+        correct: 0
+      },
+      {
+        q: "İlk sevgili olduğumuz tam tarih ve saat nedir?",
+        options: ["12.12.24 - 21:00", "12.12.24 - 23:00", "17.10.24 - 23:00", "12.11.24 - 22:00"],
+        correct: 1
+      },
+      {
+        q: "İlk öpücüğümüz hangi tarihte gerçekleşti?",
+        options: ["12 Aralık", "14 Şubat", "17 Ekim", "29 Ekim"],
+        correct: 2
+      },
+      {
+        q: "İlk buluşmada içtiğimiz içecekler neydi?",
+        options: ["Ona kahve, bana çay", "Ona limonlu, bana şeftalili Ice Tea", "İkimize de kola", "Ona şeftalili, bana limonlu Ice Tea"],
+        correct: 1
+      },
+      {
+        q: "Bana attığında çok sevindiğim ve heyecandan kendimi yaraladığım şey neydi?",
+        options: ["Ses kaydı atması", "Kamerayı öpüp bana attığı video", "Uzun bir mesaj yazması", "Fotoğraf atması"],
+        correct: 1
+      },
+      {
+        q: "BONUS SORU: İlk dövmemi kaç yaşımda yaptırdım?",
+        options: ["15", "18", "11", "13"],
+        correct: 2
+      }
+    ];
+
+    function startQuizGame() {
+      let qIndex = 0;
+      let correctCount = 0;
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+
+      function renderQuestion() {
+        if (qIndex >= quizData.length) {
+          document.getElementById('quiz-container').classList.add('hidden');
+          document.getElementById('quiz-result').classList.remove('hidden');
+          document.getElementById('quiz-final-text').innerText =
+            `${quizData.length} soruda ${correctCount} doğru yaptın! Seni her halinle çok seviyorum Zehra ❤️`;
+          return;
+        }
+        const item = quizData[qIndex];
+        document.getElementById('quiz-progress').innerText = `${qIndex + 1}/${quizData.length}`;
+        document.getElementById('quiz-score').innerText = correctCount;
+        document.getElementById('quiz-question').innerText = item.q;
+
+        const optDiv = document.getElementById('quiz-options');
+        optDiv.innerHTML = '';
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'pixel-btn secondary';
+          btn.innerText = opt;
+          btn.onclick = () => {
+            if (idx === item.correct) {
+              btn.style.background = '#00c853';
+              correctCount++;
+            } else {
+              btn.style.background = '#d50000';
+            }
+            setTimeout(() => {
+              qIndex++;
+              renderQuestion();
+            }, 700);
+          };
+          optDiv.appendChild(btn);
+        });
+      }
+      renderQuestion();
+    }
+
+    /* =========================================
+       OYUN 3: OKLARDAN KAÇMA & PEMBE KALP KALKANI
+    ========================================= */
+    function startArrowGame() {
+      const canvas = document.getElementById('arrow-canvas');
+      const ctx = canvas.getContext('2d');
+      let timeLeft = 15.0;
+      let hasShield = false;
+      let gameOver = false;
+
+      let player = { x: 370, y: 170, size: 22 };
+      let arrows = [];
+      let frame = 0;
+
+      function movePlayer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        player.x = Math.max(15, Math.min(canvas.width - 35, (clientX - rect.left) * scaleX - player.size / 2));
+        player.y = Math.max(15, Math.min(canvas.height - 35, (clientY - rect.top) * scaleY - player.size / 2));
+      }
+
+      canvas.onmousemove = (e) => movePlayer(e.clientX, e.clientY);
+      canvas.ontouchmove = (e) => { e.preventDefault(); movePlayer(e.touches[0].clientX, e.touches[0].clientY); };
+
+      window.onkeydown = (e) => {
+        if (e.key === 'ArrowUp') player.y = Math.max(15, player.y - 22);
+        if (e.key === 'ArrowDown') player.y = Math.min(canvas.height - 35, player.y + 22);
+        if (e.key === 'ArrowLeft') player.x = Math.max(15, player.x - 22);
+        if (e.key === 'ArrowRight') player.x = Math.min(canvas.width - 35, player.x + 22);
+      };
+
+      activeInterval = setInterval(() => {
+        if (gameOver) return;
+        timeLeft -= 0.1;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          gameOver = true;
+          clearInterval(activeInterval);
+        }
+        document.getElementById('arrow-timer').innerText = timeLeft.toFixed(1);
+      }, 100);
+
+      function drawPixelArrow(x, y, color) {
+        ctx.fillStyle = color;
+        // Ok gövdesi
+        ctx.fillRect(x, y + 6, 22, 6);
+        // Ok ucu (sağa bakan)
+        ctx.fillRect(x + 22, y + 2, 6, 14);
+        ctx.fillRect(x + 28, y + 6, 6, 6);
+      }
+
+      function drawShieldHeart(cx, cy) {
+        ctx.strokeStyle = '#ff69b4';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff69b4';
+        ctx.fillRect(cx - 10, cy - 28, 8, 8);
+        ctx.fillRect(cx + 2, cy - 28, 8, 8);
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (gameOver) {
+          ctx.fillStyle = timeLeft <= 0 ? '#00e676' : '#ff5252';
+          ctx.font = '14px "Press Start 2P"';
+          ctx.textAlign = 'center';
+          if (timeLeft <= 0) {
+            ctx.fillText("TEBRİKLER! KAZANDIN!", canvas.width / 2, 160);
+            ctx.fillStyle = '#fff';
+            ctx.font = '10px "Press Start 2P"';
+            ctx.fillText("Aşkımız her engeli aştı ❤️", canvas.width / 2, 195);
+          } else {
+            ctx.fillText("ENGEL ÇARPTI!", canvas.width / 2, 160);
+            ctx.fillStyle = '#ffd700';
+            ctx.font = '10px "Press Start 2P"';
+            ctx.fillText("Tekrar dene, pes etmek yok!", canvas.width / 2, 195);
+          }
+          return;
+        }
+
+        frame++;
+        if (frame % 18 === 0) {
+          // 0: Kırmızı (Kavga), 1: Mavi (Sağlık), 2: Sarı (3. Kişiler), 3: Yeşil (Kalkan)
+          const rand = Math.random();
+          let type = 'red';
+          let color = '#ff1744';
+          if (rand < 0.22) { type = 'green'; color = '#00e676'; }
+          else if (rand < 0.48) { type = 'blue'; color = '#00b0ff'; }
+          else if (rand < 0.74) { type = 'yellow'; color = '#ffd600'; }
+
+          arrows.push({
+            x: -35,
+            y: Math.random() * (canvas.height - 30),
+            speed: 3.5 + Math.random() * 2.5,
+            type: type,
+            color: color
+          });
+        }
+
+        // Pembe Kalp Kalkanı
+        if (hasShield) {
+          drawShieldHeart(player.x + player.size / 2, player.y + player.size / 2);
+        }
+
+        // Piksel Karakter
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(player.x, player.y, player.size, player.size);
+        ctx.fillStyle = '#ff2a85';
+        ctx.fillRect(player.x + 4, player.y + 4, player.size - 8, player.size - 8);
+
+        for (let i = arrows.length - 1; i >= 0; i--) {
+          let a = arrows[i];
+          a.x += a.speed;
+          drawPixelArrow(a.x, a.y, a.color);
+
+          // Çarpışma kontrolü
+          if (a.x + 32 > player.x && a.x < player.x + player.size &&
+              a.y + 14 > player.y && a.y < player.y + player.size) {
+            if (a.type === 'green') {
+              hasShield = true;
+              document.getElementById('shield-status').innerText = "KALKAN: AKTİF 💖";
+              arrows.splice(i, 1);
+            } else {
+              if (hasShield) {
+                // Kalkan korudu!
+                hasShield = false;
+                document.getElementById('shield-status').innerText = "KALKAN: KULLANILDI";
+                arrows.splice(i, 1);
+              } else {
+                gameOver = true;
+                clearInterval(activeInterval);
+              }
+            }
+          } else if (a.x > canvas.width) {
+            arrows.splice(i, 1);
+          }
+        }
+
+        activeAnimFrame = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* =========================================
+       OYUN 4: HAFIZA KARTLARI
+    ========================================= */
+    function startMemoryGame() {
+      const symbols = ['❤️', '🧋', '💍', '🎬', '💌', '✨'];
+      let cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+
+      let flipped = [];
+      let matched = 0;
+      let moves = 0;
+      document.getElementById('mem-moves').innerText = moves;
+      document.getElementById('mem-pairs').innerText = `0/${symbols.length}`;
+
+      cards.forEach((sym) => {
+        const card = document.createElement('div');
+        card.className = 'mem-card';
+        card.innerText = '?';
+        card.onclick = () => {
+          if (flipped.length === 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+          card.classList.add('flipped');
+          card.innerText = sym;
+          flipped.push({ card, sym });
+
+          if (flipped.length === 2) {
+            moves++;
+            document.getElementById('mem-moves').innerText = moves;
+            if (flipped[0].sym === flipped[1].sym) {
+              flipped[0].card.classList.add('matched');
+              flipped[1].card.classList.add('matched');
+              matched++;
+              document.getElementById('mem-pairs').innerText = `${matched}/${symbols.length}`;
+              flipped = [];
+            } else {
+              setTimeout(() => {
+                flipped[0].card.classList.remove('flipped');
+                flipped[0].card.innerText = '?';
+                flipped[1].card.classList.remove('flipped');
+                flipped[1].card.innerText = '?';
+                flipped = [];
+              }, 700);
+            }
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* =========================================
+       OYUN 5: LABİRENTTE ZEHRA'YI BUL
+    ========================================= */
+    let mazePlayer = { x: 1, y: 1 };
+    const mazeMap = [
+      [1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,1,0,0,0,1],
+      [1,0,1,0,1,0,1,0,1],
+      [1,0,1,0,0,0,1,0,1],
+      [1,0,1,1,1,0,1,0,1],
+      [1,0,0,0,1,0,0,0,1],
+      [1,1,1,0,1,1,1,0,1],
+      [1,0,0,0,0,0,0,2,1],
+      [1,1,1,1,1,1,1,1,1]
+    ];
+
+    function startMazeGame() {
+      mazePlayer = { x: 1, y: 1 };
+      document.getElementById('maze-status').innerText = "YOLU BUL!";
+      drawMaze();
+    }
+
+    function drawMaze() {
+      const canvas = document.getElementById('maze-canvas');
+      const ctx = canvas.getContext('2d');
+      const tile = canvas.width / 9;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (mazeMap[r][c] === 1) {
+            ctx.fillStyle = '#4a1e7a';
+            ctx.fillRect(c * tile, r * tile, tile - 2, tile - 2);
+          } else if (mazeMap[r][c] === 2) {
+            ctx.fillStyle = '#ff2a85';
+            ctx.fillRect(c * tile + 4, r * tile + 4, tile - 8, tile - 8);
+            ctx.fillStyle = '#fff';
+            ctx.font = '8px "Press Start 2P"';
+            ctx.fillText("ZEHRA", c * tile + 2, r * tile + 24);
+          }
+        }
+      }
+      // Tefo
+      ctx.fillStyle = '#00e676';
+      ctx.fillRect(mazePlayer.x * tile + 6, mazePlayer.y * tile + 6, tile - 12, tile - 12);
+    }
+
+    function moveMaze(dx, dy) {
+      let nx = mazePlayer.x + dx;
+      let ny = mazePlayer.y + dy;
+      if (mazeMap[ny][nx] !== 1) {
+        mazePlayer.x = nx;
+        mazePlayer.y = ny;
+        drawMaze();
+        if (mazeMap[ny][nx] === 2) {
+          document.getElementById('maze-status').innerText = "KAVUŞTUNUZ! ❤️";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
